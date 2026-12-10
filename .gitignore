@@ -1,0 +1,14 @@
+# Firebase CLI local files
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# Dependencies and build output
+node_modules/
+
+# OS files
+desktop.ini
+Thumbs.db
+.DS_Store

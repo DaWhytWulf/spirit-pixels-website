@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spirit Pixels — Creative & Performance Studio</title>
+
+    <!-- === SEO Meta Tags (Optimized) === -->
+    <meta name="description" content="Supercharge your brand with Spirit Pixels, a top-tier digital marketing and creative agency. We blend data-driven strategy with compelling storytelling to deliver measurable results. Partner with us for performance marketing, social media, video production, and more. Let's build your legacy.">
+    <meta name="keywords" content="digital marketing agency, creative agency, performance marketing, social media management, content creation, brand strategy, video production services, influencer marketing, graphic design, lead generation, ROI-focused marketing, digital advertising, brand storytelling">
+    <meta name="author" content="Spirit Pixels">
+    <link rel="canonical" href="https://www.spiritpixels.in/">
+    <meta name="robots" content="index, follow">
+
+    <!-- === Open Graph / Facebook Meta Tags === -->
+    <meta property="og:title" content="Spirit Pixels | Digital Marketing & Creative Agency for Growth">
+    <meta property="og:description" content="We blend data-driven strategy with compelling storytelling to deliver measurable results. Partner with us for performance marketing, social media, video production, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.spiritpixels.in/">
+    <meta property="og:image" content="https://placehold.co/1200x630/002040/ffffff?text=Spirit+Pixels|Creative+%26+Performance+Studio">
+    <meta property="og:site_name" content="Spirit Pixels">
+
+    <!-- === Twitter Meta Tags === -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spirit Pixels | Digital Marketing & Creative Agency for Growth">
+    <meta name="twitter:description" content="We blend data-driven strategy with compelling storytelling to deliver measurable results. Partner with us for performance marketing, social media, video production, and more.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/002040/ffffff?text=Spirit+Pixels|Creative+%26+Performance+Studio">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Fredoka One (for logo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    
+    <!-- === ADDED: AOS Library CSS === -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Custom Styles & Brand Tokens -->
+    <style>
+        /* Define brand color palette as CSS variables */
+        :root {
+            --bg: #FFFFFF;
+            --bg-alt: #F5F7FA;
+            --ink: #0B0B0B;
+            --primary: #002040;
+            --secondary: #104060;
+            --ui: #203050;
+        }
+
+        /* Apply base styles */
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* --- Preloader Styles --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .preloader-logo {
+            animation: focusPull 3s ease-in-out infinite;
+        }
+
+        @keyframes focusPull {
+            0%, 100% {
+                filter: blur(3px);
+                opacity: 0.7;
+            }
+            50% {
+                filter: blur(0);
+                opacity: 1;
+            }
+        }
+
+        /* Hide content until preloader is done */
+        body.is-loading > *:not(#preloader) {
+            opacity: 0;
+        }
+
+
+        /* Helper to prevent FOUC (Flash of Unstyled Content) on animated elements */
+        [data-reveal] {
+            opacity: 0;
+        }
+
+        /* Style for wipe panels with background images */
+        .wipe-panel-bg {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: white;
+        }
+
+        /* --- Client Logo Marquee Styles --- */
+        .client-track {
+            -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+        }
+
+        .client-logos {
+            animation: scroll 50s linear infinite;
+        }
+
+        /* ADDED: Reverse animation for the second marquee */
+        .client-logos.reverse {
+            animation-name: scroll-reverse;
+            margin-top: 1rem; /* Add some space between the two rows */
+        }
+
+        .client-track:hover .client-logos {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ADDED: Keyframes for the reverse animation */
+        @keyframes scroll-reverse {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
+        }
+
+        .client-logo {
+            height: 5.5rem; /* h-14 */
+            width: auto;
+            margin: 0 2.5rem; /* mx-10 */
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.4s ease;
+        }
+
+        .client-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* === UPDATED: Skill Card Hover Effect === */
+        .skill-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 32, 64, 0.1);
+        }
+
+        /* === UPDATED: Speciality Card Hover Effect with Shadow === */
+        .speciality-card > div {
+            transition: transform 0.3s ease;
+        }
+        .speciality-card:hover > div {
+            transform: translateY(-8px);
+        }
+        .speciality-card .image-container, .speciality-card .text-container {
+            transition: box-shadow 0.3s ease;
+        }
+        .speciality-card:hover .image-container, .speciality-card:hover .text-container {
+            box-shadow: 0 20px 30px rgba(0, 32, 64, 0.15);
+        }
+
+        /* === ADDED: Hero Button and Bubble Hover Effects === */
+        .hero-bubble {
+            transition: all 0.3s ease;
+        }
+        .hero-bubble:hover {
+            background-color: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+        }
+        .hero-button {
+            background-color: var(--primary);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .hero-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 32, 64, 0.2);
+            background-color: var(--bg);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* === ADDED: Skill Card Link Hover Effects === */
+        .read-more-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .read-more-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -5px -10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            filter: blur(10px);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            z-index: 0;
+        }
+        .read-more-wrapper:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .skill-card a {
+            position: relative; /* Keep text on top */
+        }
+        .view-all-skills-card:hover {
+            background-color: var(--primary) !important;
+            border-color: var(--primary) !important;
+        }
+        .view-all-skills-card:hover h3,
+        .view-all-skills-card:hover span {
+            color: white;
+        }
+
+        /* === UPDATED: Our Process Section Styles === */
+        .process-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .process-step-container:hover .process-card {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .process-number-new {
+            position: absolute;
+            top: -2rem;
+            left: -1.2rem;
+            z-index: 20;
+            font-size: 7.2rem;
+            line-height: 1;
+            font-weight: 800;
+            color: var(--primary);
+            text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
+            transition: transform 0.3s ease;
+        }
+        .process-step-container:hover .process-number-new {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .process-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* === UPDATED: Check It Here Button Style === */
+        .check-it-here-btn {
+            display: inline-block;
+            font-weight: 600;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        .check-it-here-btn:hover {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* === ADDED: Responsive Styles for Wipe Section === */
+        @media (max-width: 767px) {
+            .wipe-container {
+                height: auto; /* Remove fixed screen height on mobile */
+                padding-top: 6rem;
+                padding-bottom: 6rem;
+            }
+            .wipe-viewport {
+                aspect-ratio: unset; /* Remove landscape aspect ratio */
+                height: 60vh; /* Give it a reasonable height */
+                width: 90%; /* Add some horizontal margin */
+            }
+            .wipe-track {
+                flex-direction: column; /* Stack panels vertically */
+                width: 100%;
+                height: 300%; /* 3 panels, each 100% height */
+            }
+            .wipe-panel {
+                width: 100%;
+                height: 33.3333%; /* Each panel takes 1/3 of the track's height */
+            }
+            .wipe-panel h3 {
+                /* Responsive font size for better readability on small screens */
+                font-size: clamp(1.8rem, 6vw, 2.5rem); 
+            }
+            .wipe-panel p {
+                font-size: clamp(0.9rem, 4vw, 1rem); /* Responsive font size */
+            }
+        }
+
+        /* --- New Button Styling --- */
+        .view-more-btn {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .view-more-btn:hover {
+            background-color: var(--bg);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 32, 64, 0.2);
+        }
+
+         /* --- Hero Section with Video Background --- */
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(1.5px);
+            z-index: -1;
+        }
+
+         /* --- Our Process Section with Static Image Background --- */
+        .process-bg-image {
+            background-image: url('Images/OurProcess-BG.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .process-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 1;
+        }
+        
+        /* === Section Wipes Overlays (NEW) === */
+        /* Each overlay is now a dedicated div */
+        .wipe-overlay-1, .wipe-overlay-2, .wipe-overlay-3 {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .wipe-overlay-1 {
+            background-color: rgba(0, 32, 64, 0.5); /* Less dark */
+        }
+        .wipe-overlay-2 {
+            background-color: rgba(0, 32, 64, 0.5); /* Medium darkness */
+        }
+        .wipe-overlay-3 {
+            background-color: rgba(0, 32, 64, 0.5); /* Darkest */
+        }
+        
+        /* === Text Stroke for visibility === */
+        .wipe-panel-text-content h3 {
+            text-shadow: 
+                -1.5px -1.5px 0 #fff,
+                1.5px -1.5px 0 #fff,
+                -1.5px 1.5px 0 #fff,
+                1.5px 1.5px 0 #fff,
+                -2px 0 0 #fff,
+                2px 0 0 #fff,
+                0 -2px 0 #fff,
+                0 2px 0 #fff;
+            color: #002040; /* Primary color as ink */
+        }
+
+        .wipe-panel-text-content p {
+            text-shadow: none;
+            color: white;
+        }
+
+    </style>
+</head>
+<body class="is-loading">
+
+    <!-- SVG Logo Definition -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="logo-spirit-pixels" viewBox="0 0 1080 1080">
+            <defs>
+                <style>
+                    .st0 { fill: #fff; }
+                    .st1, .st2, .st3 { fill: #11466f; }
+                    .st4 { fill: #0b304b; stroke-width: 3px; }
+                    .st4, .st2, .st3 { stroke-miterlimit: 10; }
+                    .st4, .st3 { stroke: #2f2c51; }
+                    .st2 { stroke: #3c446d; }
+                </style>
+            </defs>
+            <path class="st4" d="M648.1,453.45c-62.44,6.05-185.3,49-163.9,127.64,15.06,55.33,81.78,4.26,113.81,7.15,41.51,3.74,33.42,59.22,67.58,66.38,37.54,7.87,55.48-35.47,83.59-31.13,7.14,1.1,51.15,31.63,67.1,38.37,31.68,13.4,71.54,23.3,106.12,25.42,38.76,2.37,155.85-22.76,153.25,40.46-1.85,44.99-78.61,25.05-106.89,42.71-31.61,19.75-19.46,46.14-33.87,70.06-26.88,44.63-108.36,24.76-151.21,15.42-25.65-5.59-107.12-35.39-126.63-20.55-16.37,12.45,5.03,31.02,6.1,44.61,1.79,22.69-13.58,33.92-35.54,36.8-90.84,11.91-178.52-57.43-226.98-124.51-9.17-12.69-42.1-74.65-45.93-77.13-18.8-12.18-45.93,34.07-62.73,41.93-52.66,24.63-64.48-43.01-102.52-48.5-31.07-4.49-59.82,7.89-75.98-29.61-37.36-86.68,85.75-170.9,166.32-172.2,7.31,27.6,19.17,61.66,40.6,81.27-19.58-87.64-48.37-196.8-2.98-280.65,68.19-126,306.59-202.86,397.19-60.68.16,16.95-66.57,14.67-81.65,18.17-55.06,12.78-12.5,70.37-1.68,106.09,8.07,26.63,12.91,54.53,18.8,81.67ZM417.49,328.33c-10.26,2.52-18.26,23.13-16.94,32.82,2.27,16.66,31.14,14.06,28.66,24.79-1.15,4.95-19.63,12.83-17.29,27.47,1.55,9.66,21.86,29.43,32.64,26.74,33.25-8.31,16.57-114.65-27.08-111.82ZM339.73,398.51c3.83,11.68-11.16,15.62-13.55,23.5-5.95,19.62,24.15,47.24,36.76,25.5,11.34-19.55,1.54-61.96-12.37-79.09-29.58-36.45-57.2,25.41-10.84,30.1ZM428.35,458.84c-8.75.98-21.3,9.3-31.06,11.97-12.68,3.47-51.2-.94-33.92,22.45,21.37,28.95,88.9,8.35,74.95-31.66-2.78-4-5.82-3.23-9.97-2.77Z"/>
+            <path class="st0" d="M416.94,329.01c43.04-2.83,59.5,103.51,26.7,111.82-10.63,2.69-30.67-17.08-32.19-26.74-2.31-14.64,15.92-22.53,17.05-27.47,2.45-10.73-26.02-8.12-28.26-24.79-1.3-9.69,6.58-30.3,16.7-32.82Z"/>
+            <path class="st0" d="M340.26,399.19c-45.73-4.69-18.49-66.54,10.69-30.1,13.71,17.13,23.38,59.54,12.2,79.09-12.44,21.75-42.12-5.88-36.25-25.5,2.36-7.88,17.14-11.82,13.37-23.5Z"/>
+            <path class="st0" d="M427.65,459.52c4.09-.46,7.1-1.23,9.84,2.77,13.76,40.01-52.84,60.6-73.92,31.66-17.04-23.4,20.95-18.98,33.45-22.45,9.62-2.67,22-11,30.63-11.97Z"/>
+            <path class="st2" d="M122.8,528.59s-4.17-32.39-16.43-44.41c-12.26-12.02-44.41-16.43-44.41-16.43,0,0,28.86-.2,44.41-16.43,15.55-16.24,16.43-44.41,16.43-44.41,0,0,2.09,32.05,15.23,45.17,13.15,13.12,45.61,15.67,45.61,15.67,0,0-31.73,4.83-44.41,16.43-12.68,11.6-16.43,44.41-16.43,44.41Z"/>
+            <path class="st0" d="M219.31,660.25s-3.48-27.03-13.71-37.06c-10.23-10.03-37.06-13.71-37.06-13.71,0,0,24.08-.16,37.06-13.71,12.98-13.55,13.71-37.06,13.71-37.06,0,0,1.74,26.74,12.71,37.69,10.97,10.95,38.06,13.08,38.06,13.08,0,0-26.48,4.03-37.06,13.71-10.58,9.68-13.71,37.06-13.71,37.06Z"/>
+            <path class="st1" d="M42.95,612.34s-2.65-20.57-10.44-28.2c-7.79-7.63-28.2-10.44-28.2-10.44,0,0,18.33-.12,28.2-10.44,9.88-10.31,10.44-28.2,10.44-28.2,0,0,1.32,20.35,9.67,28.69,8.35,8.33,28.97,9.95,28.97,9.95,0,0-20.15,3.07-28.2,10.44-8.05,7.37-10.44,28.2-10.44,28.2Z"/>
+        </symbol>
+        <!-- === ADDED: Paper Airplane SVG Symbol === -->
+        <symbol id="paper-airplane" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+        </symbol>
+    </svg>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-logo">
+            <a href="./index.html" class="flex items-center text-3xl font-bold tracking-wider" style="color: var(--primary); font-family: 'Fredoka One', cursive;">
+                <!-- SVG Logo Reference -->
+                <svg class="h-12 w-12 mr-3"><use xlink:href="#logo-spirit-pixels"></use></svg>
+                <span>SPIRIT PIXELS</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 1. Navigation -->
+    <nav class="fixed top-0 z-50 w-full backdrop-blur bg-white/80 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="./index.html" class="flex items-center text-xl font-bold tracking-wider" style="color: var(--primary); font-family: 'Fredoka One', cursive;">
+                <!-- SVG Logo Reference -->
+                <svg class="h-8 w-8 mr-2"><use xlink:href="#logo-spirit-pixels"></use></svg>
+                <span>SPIRIT PIXELS</span>
+            </a>
+            
+            <!-- Desktop Menu (hidden on small screens) -->
+            <div class="hidden sm:flex items-center gap-7 text-sm" style="color: var(--ui);">
+                <a href="#our-process" class="hover:opacity-80 transition-opacity">Our Process</a>
+                <a href="#projects" class="hover:opacity-80 transition-opacity">Projects</a>
+                <a href="#clients" class="hover:opacity-80 transition-opacity">Clients</a>
+                <a href="#specialities" class="hover:opacity-80 transition-opacity">Specialities</a>
+                <a href="#skills" class="hover:opacity-80 transition-opacity">Skills</a>
+                <a href="#contact" class="hover:opacity-80 transition-opacity">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button (visible on small screens) -->
+            <div class="sm:hidden">
+                <button id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" class="text-slate-800 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden sm:hidden bg-white/95 backdrop-blur-lg border-t border-slate-200">
+            <a href="#our-process" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Our Process</a>
+            <a href="#projects" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Projects</a>
+            <a href="#clients" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Clients</a>
+            <a href="#specialities" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Specialities</a>
+            <a href="#skills" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Skills</a>
+            <a href="#contact" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main>
+        <!-- 2. Hero Section -->
+        <header id="top" class="min-h-screen flex items-center relative overflow-hidden">
+            <!-- Video Background -->
+            <video class="hero-video-bg" autoplay loop muted playsinline>
+                <source src="Images/Homepage-HeroSection.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <!-- Overlay to make text readable -->
+            <div class="hero-overlay"></div>
+
+            <!-- Decorative gradient blobs -->
+            <div class="pointer-events-none absolute inset-0 -z-10">
+                <div class="absolute w-[70vmax] h-[70vmax] rounded-full blur-3xl opacity-20" style="background: radial-gradient(closest-side, var(--secondary), transparent);"></div>
+                <div class="absolute right-0 bottom-0 w-[70vmax] h-[70vmax] rounded-full blur-3xl opacity-20" style="background: radial-gradient(closest-side, var(--primary), transparent);"></div>
+            </div>
+            
+            <div class="max-w-6xl mx-auto px-4 pt-28 pb-24 relative z-10">
+                <p data-reveal class="text-base tracking-widest uppercase text-slate-500 mb-6" style="text-shadow: -1px -1px 0 rgba(255,255,255,0.7), 1px -1px 0 rgba(255,255,255,0.7), -1px 1px 0 rgba(255,255,255,0.7), 1px 1px 0 rgba(255,255,255,0.7);">
+                    Creative & Performance Studio
+                </p>
+                <h1 class="font-bold leading-tight text-slate-900" style="font-size: clamp(2.7rem, 7vw, 4.5rem); text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 3px 3px 8px rgba(0,0,0,0.15);">
+                    <span data-reveal class="block" style="color: var(--primary);">Connecting with your audience</span>
+                    <span data-reveal class="block">With clutter breaking stories.</span>
+                </h1>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <span data-reveal class="px-3 py-1 rounded-full text-sm border hero-bubble" style="border-color: var(--secondary); color: var(--secondary); background-color: rgba(255, 255, 255, 0.5);">Shareable, Relatable Platform-first</span>
+                    <span data-reveal class="px-3 py-1 rounded-full text-sm border hero-bubble" style="border-color: var(--secondary); color: var(--secondary); background-color: rgba(255, 255, 255, 0.5);">Storytelling-fuel</span>
+                    <span data-reveal class="px-3 py-1 rounded-full text-sm border hero-bubble" style="border-color: var(--secondary); color: var(--secondary); background-color: rgba(255, 255, 255, 0.5);">Performance-ready</span>
+                </div>
+                <a href="#projects" data-reveal class="inline-flex items-center gap-2 mt-10 px-5 py-3 rounded-full text-white shadow-lg hero-button">
+                    See our work →
+                </a>
+            </div>
+        </header>
+
+        <!-- === UPDATED: Our Process Section === -->
+        <section id="our-process" class="py-24 overflow-x-hidden relative process-bg-image">
+             <!-- Overlay to make text readable -->
+            <div class="process-overlay"></div>
+            <div class="max-w-6xl mx-auto px-4 relative z-20">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-center text-slate-900 mb-20" style="font-family: 'Fredoka One', cursive;">
+                    Our Process
+                </h2>
+                <!-- Container for wave layout -->
+                <div class="relative flex flex-col md:flex-row justify-center md:items-start items-center gap-16 md:gap-8 lg:gap-12">
+                    <!-- Process Step 1 -->
+                    <div class="process-step-container relative w-full max-w-sm md:mt-24" data-aos="fade-right" data-aos-delay="0" data-aos-duration="800">
+                        <div class="process-number-new select-none">1</div>
+                        <div class="process-card group relative h-96 rounded-3xl border border-slate-200 shadow-md bg-cover bg-center overflow-hidden" style="background-image: url('Images/OurProcess-Briefing.jpg');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 transition-all group-hover:from-black/80"></div>
+                            <div class="process-content relative flex flex-col items-start justify-end h-full p-8 text-white">
+                                <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283-.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                <p class="text-sm">The</p>
+                                <h3 class="text-2xl font-bold">Briefing</h3>
+                                <p class="text-sm">Process</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Process Step 2 -->
+                    <div class="process-step-container relative w-full max-w-sm md:-mt-8" data-aos="fade-left" data-aos-delay="450" data-aos-duration="800">
+                        <div class="process-number-new select-none">2</div>
+                        <div class="process-card group relative h-96 rounded-3xl border border-slate-200 shadow-md bg-cover bg-center overflow-hidden" style="background-image: url('Images/OurProcess-Creative.jpg');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 transition-all group-hover:from-black/80"></div>
+                            <div class="process-content relative flex flex-col items-start justify-end h-full p-8 text-white">
+                                <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                                <p class="text-sm">The</p>
+                                <h3 class="text-2xl font-bold">Creative</h3>
+                                <p class="text-sm">Process</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Process Step 3 -->
+                    <div class="process-step-container relative w-full max-w-sm md:mt-24" data-aos="fade-right" data-aos-delay="600" data-aos-duration="800">
+                        <div class="process-number-new select-none">3</div>
+                        <div class="process-card group relative h-96 rounded-3xl border border-slate-200 shadow-md bg-cover bg-center overflow-hidden" style="background-image: url('Images/OurProcess-QC.jpg');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20 transition-all group-hover:from-black/80"></div>
+                            <div class="process-content relative flex flex-col items-start justify-end h-full p-8 text-white">
+                                <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                                <p class="text-sm">The</p>
+                                <h3 class="text-2xl font-bold">Quality Check</h3>
+                                <p class="text-sm">Process</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ADDED: Check It Here Button -->
+                <div class="mt-16 flex justify-end">
+                    <a href="Our Process.html" target="_blank" class="check-it-here-btn">
+                        Check It Here →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Projects Grid -->
+        <section id="projects" class="py-24" style="background: var(--bg-alt);">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold mb-4 text-slate-900">Our Work</h2>
+                <p class="mb-10 text-slate-600 max-w-4xl">We believe in creating work that doesn't just get noticed, but gets results. Our portfolio is a testament to our philosophy of blending human-led creativity with AI-powered strategy. We partner with ambitious brands—from emerging startups to global icons—to build unforgettable campaigns and lasting digital legacies. Explore some of our proudest moments below.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <a href="Project-GIG.html" target="_blank" rel="noopener noreferrer" class="project-card group rounded-2xl overflow-hidden border bg-white flex flex-col shadow-sm hover:shadow-lg transition-shadow" style="border-color: #E5E7EB;">
+                        <article class="flex flex-col flex-1">
+                            <div class="relative h-48">
+                                <img src="Projects_Images/Project-GIG1.jpg" alt="The Great Indian Gin project" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/0 to-transparent"></div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-semibold mb-1" style="color: var(--primary);">The Great Indian Gin</h3>
+                                <p class="text-slate-600 text-sm mb-4 flex-1">Full social media management for a premium craft gin, crafting a sophisticated and witty narrative.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Social Media</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Community Management</span>
+                                </div>
+                            </div>
+                        </article>
+                    </a>
+                    
+                    <a href="Project-Disco Panda.html" target="_blank" rel="noopener noreferrer" class="project-card group rounded-2xl overflow-hidden border bg-white flex flex-col shadow-sm hover:shadow-lg transition-shadow" style="border-color: #E5E7EB;">
+                            <article class="flex flex-col flex-1">
+                                <div class="relative h-48">
+                                    <img src="Projects_Images/Project-DiscoPanda1.jpg" alt="Disco Panda project" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/0 to-transparent"></div>
+                                </div>
+                                <div class="p-6 flex-1 flex flex-col">
+                                    <h3 class="text-xl font-semibold mb-1" style="color: var(--primary);">Disco Panda</h3>
+                                    <p class="text-slate-600 text-sm mb-4 flex-1">Created and manage a vibrant, energetic social media identity for this unique alcobev brand.</p>
+                                    <div class="flex flex-wrap gap-2 mt-auto">
+                                        <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Social Media</span>
+                                        <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Brand Identity</span>
+                                    </div>
+                                </div>
+                            </article>
+                    </a>
+
+                    <a href="Project-Hyfit Gyms.html" target="_blank" rel="noopener noreferrer" class="project-card group rounded-2xl overflow-hidden border bg-white flex flex-col shadow-sm hover:shadow-lg transition-shadow" style="border-color: #E5E7EB;">
+                        <article class="flex flex-col flex-1">
+                            <div class="relative h-48">
+                                <img src="Projects_Images/Project-Hyfit1.jpg" alt="Hyfit Gyms project" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/0 to-transparent"></div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-semibold mb-1" style="color: var(--primary);">Hyfit Gyms</h3>
+                                <p class="text-slate-600 text-sm mb-4 flex-1">Orchestrated the entire digital and content launch, building their online presence from scratch.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Brand Launch</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Content Strategy</span>
+                                </div>
+                            </div>
+                        </article>
+                    </a>
+
+                    <a href="Project-KF Cheers.html" target="_blank" rel="noopener noreferrer" class="project-card group rounded-2xl overflow-hidden border bg-white flex flex-col shadow-sm hover:shadow-lg transition-shadow" style="border-color: #E5E7EB;">
+                        <article class="flex flex-col flex-1">
+                            <div class="relative h-48">
+                                <img src="Client Logo/Cheers.jpg" alt="Kingfisher Ultra Cheers Channel" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/0 to-transparent"></div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-semibold mb-1" style="color: var(--primary);">Kingfisher-Ultra "Cheers"</h3>
+                                <p class="text-slate-600 text-sm mb-4 flex-1">Grew the "Cheers" YouTube channel to over 1 million subscribers, setting a new industry benchmark.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">YouTube</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Content Production</span>
+                                </div>
+                            </div>
+                        </article>
+                    </a>
+
+                    <a href="Project-CultFit.html" target="_blank" rel="noopener noreferrer" class="project-card group rounded-2xl overflow-hidden border bg-white flex flex-col shadow-sm hover:shadow-lg transition-shadow" style="border-color: #E5E7EB;">
+                        <article class="flex flex-col flex-1">
+                            <div class="relative h-48">
+                                <img src="Projects_Images/Project-cult1.jpg" alt="Cult Unbound Championship" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/0 to-transparent"></div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-semibold mb-1" style="color: var(--primary);">Cult 'Unbound Championship'</h3>
+                                <p class="text-slate-600 text-sm mb-4 flex-1">Developed the YouTube strategy, managed production, and built a highly engaged fan community.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">YouTube Strategy</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Video Production</span>
+                                </div>
+                            </div>
+                        </article>
+                    </a>
+
+                    <a href="Project-Kingfisher.html" target="_blank" rel="noopener noreferrer" class="project-card group rounded-2xl overflow-hidden border bg-white flex flex-col shadow-sm hover:shadow-lg transition-shadow" style="border-color: #E5E7EB;">
+                        <article class="flex flex-col flex-1">
+                            <div class="relative h-48">
+                                <img src="Images/OurProject-ApnaRap.jpg" alt="Kingfisher Apna City Rap Campaign" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/0 to-transparent"></div>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <h3 class="text-xl font-semibold mb-1" style="color: var(--primary);">Kingfisher "Apna City Rap"</h3>
+                                <p class="text-slate-600 text-sm mb-4 flex-1">An iconic, high-impact campaign featuring a series of 5 city-specific raps for IPL 2019.</p>
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Campaign</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">Video</span>
+                                    <span class="px-2.5 py-1 rounded-full text-xs border" style="border-color: var(--secondary); color: var(--secondary);">IPL</span>
+                                </div>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+                 <!-- Button added below the projects grid -->
+                <div class="text-center mt-16" data-aos="fade-up" data-aos-delay="50">
+                    <a href="Project-All.html" class="inline-block px-8 py-4 rounded-full font-semibold shadow-lg transition-all duration-300 view-more-btn">
+                        Explore All Projects
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.5. Our Clients Section -->
+        <section id="clients" class="py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold mb-12 text-slate-900">Our Clients</h2>
+                <div class="client-track relative overflow-hidden">
+                    <!-- Marquee 1: Right to Left -->
+                    <div class="client-logos flex w-max items-center">
+                        <img src="Client Logo/4Play.jpg" alt="4Play" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=4Play';">
+                        <img src="Client Logo/Adidas.jpg" alt="Adidas" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Adidas';">
+                        <img src="Client Logo/Amstel.jpg" alt="Amstel" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Amstel';">
+                        <img src="Client Logo/Apollo 24-7.jpg" alt="Apollo 24/7" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Apollo+24/7';">
+                        <img src="Client Logo/bain & company.jpg" alt="Bain and Company" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Bain+%26+Co';">
+                        <img src="Client Logo/Cheers.jpg" alt="Cheers" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Cheers';">
+                        <img src="Client Logo/Colgate Nigeria.jpg" alt="Colgate" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Colgate';">
+                        <img src="Client Logo/Cultfit.jpg" alt="Cultfit" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Cultfit';">
+                        <img src="Client Logo/DP.jpg" alt="Disco Panda" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Disco+Panda';">
+                        <img src="Client Logo/Epigamia.jpg" alt="Epigamia" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Epigamia';">
+                        <img src="Client Logo/Firefox.jpg" alt="Firefox" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Firefox';">
+                        <img src="Client Logo/GIG.jpg" alt="GIG" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=GIG';">
+                        <img src="Client Logo/HCL2.jpg" alt="HCL" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=HCL';">
+                        <img src="Client Logo/Heineken.jpg" alt="Heineken" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Heineken';">
+                        <img src="Client Logo/HYFIT.jpg" alt="HYFIT" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=HYFIT';">
+                    </div>
+                    <!-- Marquee 2: Left to Right -->
+                    <div class="client-logos reverse flex w-max items-center">
+                        <img src="Client Logo/Indobevs.jpg" alt="Indobevs" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Indobevs';">
+                        <img src="Client Logo/Kelloggs Nigeria.jpg" alt="Kelloggs" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Kelloggs';">
+                        <img src="Client Logo/KF-Storm.jpg" alt="KF-Storm" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=KF-Storm';">
+                        <img src="Client Logo/KF-Ultra.jpg" alt="KF-Ultra" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=KF-Ultra';">
+                        <img src="Client Logo/Kingfisher.jpg" alt="Kingfisher" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Kingfisher';">
+                        <img src="Client Logo/Medusa.jpg" alt="Medusa" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Medusa';">
+                        <img src="Client Logo/Motilal Oswal.jpg" alt="Motilal Oswal" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Motilal+Oswal';">
+                        <img src="Client Logo/Munchit.jpg" alt="Munchit" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Munchit';">
+                        <img src="Client Logo/Nivea.jpg" alt="Nivea" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Nivea';">
+                        <img src="Client Logo/Ola Electric.jpg" alt="Ola Electric" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Ola+Electric';">
+                        <img src="Client Logo/Rotary.jpg" alt="Rotary" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Rotary';">
+                        <img src="Client Logo/Royal Enfield.jpg" alt="Royal Enfield" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Royal+Enfield';">
+                        <img src="Client Logo/Sharechat.jpg" alt="Sharechat" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Sharechat';">
+                        <img src="Client Logo/Woodland.jpg" alt="Woodland" class="client-logo" onerror="this.onerror=null;this.src='https://placehold.co/200x88/cccccc/ffffff?text=Woodland';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === UPDATED: Our Specialities Section with new layout and animations === -->
+        <section id="specialities" class="specialities-pin py-24 bg-slate-50 relative">
+            <div class="max-w-6xl mx-auto px-4 mb-10">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900">
+                    How we build <span style="color: var(--secondary);">memorable</span> work
+                </h2>
+            </div>
+            <div class="overflow-hidden">
+                <div class="specialities-track flex gap-8 px-4">
+                    <!-- Speciality Card 1 -->
+                    <div class="min-w-[24rem] sm:min-w-[26rem] speciality-card">
+                        <div class="relative pt-16">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 image-container">
+                               <img src="Images/Specialities-StoryFirst.svg" alt="Creative Agency Team" class="w-60 h-44 object-cover rounded-2xl shadow-xl">
+                            </div>
+                            <div class="relative bg-rose-500 text-white p-8 pt-32 rounded-3xl shadow-lg text-container flex flex-col justify-center">
+                                <h3 class="text-2xl font-bold mb-4 text-center">01 · Story-first</h3>
+                                <p class="text-center">Let's be honest: nobody remembers a banner ad or a marketing slogan. They remember a feeling, a hero’s journey, a jaw-dropping plot twist. That’s why we start with the story, always. We meticulously architect a narrative with a real emotional core, creating a world so compelling that the format simply becomes the stage for its legend.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Speciality Card 2 -->
+                    <div class="min-w-[24rem] sm:min-w-[26rem] speciality-card">
+                        <div class="relative pt-16">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 image-container">
+                               <img src="Images/Specialities-SpeedWithCraft.svg" alt="Video Production" class="w-60 h-44 object-cover rounded-2xl shadow-xl">
+                            </div>
+                            <div class="relative bg-sky-500 text-white p-8 pt-32 rounded-3xl shadow-lg text-container flex flex-col justify-center">
+                                <h3 class="text-2xl font-bold mb-4 text-center">02 · Speed with craft</h3>
+                                <p class="text-center">Delivering intricate work at high speed can feel like a magic trick. But our secret isn't deception, it's discipline. We invest heavily in robust 'reusable systems' that eliminate redundant tasks, and we run 'clear sprints' that are ruthlessly efficient. This lets us bypass the grunt work and focus obsessively on what you hire us for: creative breakthroughs and immaculate polish.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Speciality Card 3 -->
+                    <div class="min-w-[24rem] sm:min-w-[26rem] speciality-card">
+                        <div class="relative pt-16">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 image-container">
+                               <img src="Images/Specialities-OutcomesOverOutputs.svg" alt="Performance Marketing" class="w-60 h-44 object-cover rounded-2xl shadow-xl">
+                            </div>
+                            <div class="relative bg-amber-500 text-white p-8 pt-32 rounded-3xl shadow-lg text-container flex flex-col justify-center">
+                                <h3 class="text-2xl font-bold mb-4 text-center">03 · Outcomes over outputs</h3>
+                                <p class="text-center">A beautiful design that doesn’t actually perform is just a pretty wallflower at the dance. Outputs are only half the story; the real magic is in the business outcomes. We wield creativity as a strategic tool, obsessing over the metrics that grow your business. From lowering your CAC to boosting watch-time and LTV, we don't just make work that looks good—we make work that works.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Speciality Card 4 -->
+                    <div class="min-w-[24rem] sm:min-w-[26rem] speciality-card">
+                        <div class="relative pt-16">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 image-container">
+                               <img src="Images/Specialities-CollaborativePartnerships.svg" alt="Social Media" class="w-60 h-44 object-cover rounded-2xl shadow-xl">
+                            </div>
+                            <div class="relative bg-emerald-500 text-white p-8 pt-32 rounded-3xl shadow-lg text-container flex flex-col justify-center">
+                                <h3 class="text-2xl font-bold mb-4 text-center">04 · Collaborative partnership</h3>
+                                <p class="text-center">Forget the traditional client-vendor wall—we prefer to tear it down on day one. Our process is built on radical transparency and shared ownership, making us a true extension of your team, not just another contractor. We'll celebrate your wins as our own, because they are. When we partner, there is no 'us' and 'them,' only a unified force chasing ambitious, shared results.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Speciality Card 5 -->
+                    <div class="min-w-[24rem] sm:min-w-[26rem] speciality-card">
+                        <div class="relative pt-16">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 image-container">
+                               <img src="Images/Specialities-DataCreativity.svg" alt="Web Development" class="w-60 h-44 object-cover rounded-2xl shadow-xl">
+                            </div>
+                            <div class="relative bg-indigo-500 text-white p-8 pt-32 rounded-3xl shadow-lg text-container flex flex-col justify-center">
+                                <h3 class="text-2xl font-bold mb-4 text-center">05 · Data-informed creativity</h3>
+                                <p class="text-center">Great ideas start with artistic intuition, but they thrive on intelligence. Think of data not as a leash on creativity, but as the treasure map that guides it. Analytics help us navigate the landscape, refine the path based on real user behavior, and definitively prove we’ve struck gold. We blend gut feelings with hard facts to create work that is both inspired and undeniably effective.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Section Wipes (Horizontal) -->
+        <section class="wipe-container h-screen overflow-hidden flex justify-center items-center p-4 md:p-8" style="background-color: var(--bg-alt);">
+            <!-- This is the responsive, landscape viewport for the animation -->
+            <div class="wipe-viewport w-full aspect-video relative overflow-hidden rounded-lg shadow-lg">
+                <!-- The track holds the panels and is what we'll animate -->
+                <div class="wipe-track flex absolute top-0 left-0 h-full w-[300%]"> <!-- 3 panels = 300% width -->
+                    <!-- Each panel takes up 1/3 of the track's width -->
+                    <div class="wipe-panel wipe-panel-bg w-[33.3333%] h-full flex-none grid place-content-center" style="background-image: url('Images/SectionWipes-AboutUs.jpg');">
+                        <div class="absolute inset-0 bg-black/50 wipe-overlay-1"></div>
+                        <div class="relative z-20 text-center wipe-panel-text-content">
+                            <h3 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold px-4">About Us: A Decade of Mastery in Every Pixel</h3>
+                            <p class="text-lg sm:text-xl md:text-2xl mt-6 font-light px-4 max-w-4xl mx-auto">Spirit Pixels is the new force in digital marketing, but our team is built on a foundation of over a decade of in-the-trenches experience. Our strategists and creatives have spent years building iconic, household-name brands and scaling global giants. Now, we bring that big-league wisdom to you with fierce agility.</p>
+                        </div>
+                    </div>
+                    <div class="wipe-panel wipe-panel-bg w-[33.3333%] h-full flex-none grid place-content-center" style="background-image: url('Images/SectionWipes-WhoWeAre.jpg');">
+                        <div class="absolute inset-0 bg-black/50 wipe-overlay-2"></div>
+                        <div class="relative z-20 text-center wipe-panel-text-content">
+                            <h3 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold px-4">Who We Are: Part Human. Part Algorithm. All In.</h3>
+                            <p class="text-lg sm:text-xl md:text-2xl mt-6 font-light px-4 max-w-4xl mx-auto">In a world buzzing with AI, we don't just use the tools—we make them your unfair advantage. We craft content and strategy that isn't just creative, but is supercharged by relevant AI tools to be more powerful and spectacular, amplifying your reach and yielding magnificent, measurable results for your brand.</p>
+                        </div>
+                    </div>
+                    <div class="wipe-panel wipe-panel-bg w-[33.3333%] h-full flex-none grid place-content-center" style="background-image: url('Images/SectionWipes-WhyChooseUs.jpg');">
+                        <div class="absolute inset-0 bg-black/50 wipe-overlay-3"></div>
+                        <div class="relative z-20 text-center wipe-panel-text-content">
+                            <h3 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold px-4">Why Choose Us?: The Unfair Advantage.</h3>
+                            <p class="text-lg sm:text-xl md:text-2xl mt-6 font-light px-4 max-w-4xl mx-auto">Because we're built differently. You get the strategic firepower and seasoned talent of a big agency without the bureaucratic drag and bloated costs. Our agile team is obsessed with delivering spectacular ROI through radical transparency and a hands-on approach, ensuring you get brilliant, measurable results, faster than you thought possible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Skills Section (Movie Credits Scroll) -->
+        <section id="skills" class="skills-container relative bg-white">
+            <div class="sticky top-0 h-screen w-full overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <h2 class="skills-heading text-6xl md:text-8xl font-bold" style="color: var(--primary);">Skills</h2>
+                </div>
+                <div class="absolute inset-0 w-full h-full">
+                    <div class="skills-grid grid grid-cols-2 md:grid-cols-4 gap-4 p-4 w-full">
+                        <!-- Skill Cards -->
+                        <div class="skill-card p-4 rounded-2xl bg-rose-500 text-white flex flex-col text-center">
+                            <div class="flex-grow flex flex-col justify-center items-center">
+                                <img src="Skills_Images/Creative Strategy/Big Idea Factory.jpg" alt="Creative Strategy icon" class="h-[40%] w-auto mb-4 rounded-full object-contain">
+                                <h3 class="font-semibold text-base md:text-lg">Creative Strategy</h3>
+                                <p class="text-xs md:text-sm text-slate-200 mt-2 px-2">Turning big ideas into brilliant, data-backed plans that deliver on your business goals.</p>
+                            </div>
+                            <div class="read-more-wrapper self-end">
+                                <a href="Skill-Creative Strategy.html" class="self-end text-sm font-semibold text-white hover:text-slate-800 transition-colors">Read More →</a>
+                            </div>
+                        </div>
+                        <div class="skill-card p-4 rounded-2xl bg-sky-500 text-white flex flex-col text-center">
+                            <div class="flex-grow flex flex-col justify-center items-center">
+                                <img src="Skills_Images/Social Media Management/Platform Specific.jpg" alt="Social Media icon" class="h-[40%] w-auto mb-4 rounded-full object-contain">
+                                <h3 class="font-semibold text-base md:text-lg">Social Media</h3>
+                                <p class="text-xs md:text-sm text-slate-200 mt-2 px-2">Building vibrant, loyal communities for your brand, one engaging post at a time.</p>
+                            </div>
+                            <div class="read-more-wrapper self-end">
+                                <a href="Skill-Social Media.html" class="self-end text-sm font-semibold text-white hover:text-slate-800 transition-colors">Read More →</a>
+                            </div>
+                        </div>
+                        <div class="skill-card p-4 rounded-2xl bg-amber-500 text-white flex flex-col text-center">
+                            <div class="flex-grow flex flex-col justify-center items-center">
+                                <img src="Skills_Images/Performance Marketing/Campaign Optimization.jpg" alt="Performance Marketing icon" class="h-[40%] w-auto mb-4 rounded-full object-contain">
+                                <h3 class="font-semibold text-base md:text-lg">Performance Marketing</h3>
+                                <p class="text-xs md:text-sm text-slate-200 mt-2 px-2">Your ad spend, supercharged. Optimizing every click to maximize your return on investment.</p>
+                            </div>
+                            <div class="read-more-wrapper self-end">
+                                <a href="Skill-Performance Marketing.html" class="self-end text-sm font-semibold text-white hover:text-slate-800 transition-colors">Read More →</a>
+                            </div>
+                        </div>
+                        <div class="skill-card p-4 rounded-2xl bg-emerald-500 text-white flex flex-col text-center">
+                            <div class="flex-grow flex flex-col justify-center items-center">
+                                <img src="Skills_Images/Product Photography/Flat Lays.jpg" alt="Product Photography icon" class="h-[40%] w-auto mb-4 rounded-full object-contain">
+                                <h3 class="font-semibold text-base md:text-lg">Product Photography</h3>
+                                <p class="text-xs md:text-sm text-slate-200 mt-2 px-2">Capturing scroll-stopping visuals that make your products simply irresistible to customers.</p>
+                            </div>
+                            <div class="read-more-wrapper self-end">
+                                <a href="Skill-Product Photography.html" class="self-end text-sm font-semibold text-white hover:text-slate-800 transition-colors">Read More →</a>
+                            </div>
+                        </div>
+                        <div class="skill-card p-4 rounded-2xl bg-indigo-500 text-white flex flex-col text-center">
+                            <div class="flex-grow flex flex-col justify-center items-center">
+                                <img src="Images/VideoShoot.jpg" alt="Video Shoots icon" class="h-[40%] w-auto mb-4 rounded-full object-contain">
+                                <h3 class="font-semibold text-base md:text-lg">Video Shoots</h3>
+                                <p class="text-xs md:text-sm text-slate-200 mt-2 px-2">Telling your brand's story through cinematic video, from the first shot to the final cut.</p>
+                            </div>
+                            <div class="read-more-wrapper self-end">
+                                <a href="Skill-Video Shoots.html" class="self-end text-sm font-semibold text-white hover:text-slate-800 transition-colors">Read More →</a>
+                            </div>
+                        </div>
+                        <div class="skill-card p-4 rounded-2xl bg-orange-500 text-white flex flex-col text-center">
+                            <div class="flex-grow flex flex-col justify-center items-center">
+                                <img src="Skills_Images/Influencer marketing/Creator Discovery & Vetting.jpg" alt="Influencer Marketing icon" class="h-[40%] w-auto mb-4 rounded-full object-contain">
+                                <h3 class="font-semibold text-base md:text-lg">Influencer Marketing</h3>
+                                <p class="text-xs md:text-sm text-slate-200 mt-2 px-2">Partnering your brand with authentic voices that build trust and captivate new audiences.</p>
+                            </div>
+                            <div class="read-more-wrapper self-end">
+                                <a href="Skill-Influencer Marketing.html" class="self-end text-sm font-semibold text-white hover:text-slate-800 transition-colors">Read More →</a>
+                            </div>
+                        </div>
+                        <div class="skill-card p-4 rounded-2xl bg-pink-700 text-white flex flex-col text-center">
+                            <div class="flex-grow flex flex-col justify-center items-center">
+                                <img src="Skills_Images/Graphic designing/Custom Illustrations.jpg" alt="Graphic Designing icon" class="h-[40%] w-auto mb-4 rounded-full object-contain">
+                                <h3 class="font-semibold text-base md:text-lg">Graphic Designing</h3>
+                                <p class="text-xs md:text-sm text-slate-200 mt-2 px-2">Crafting standout visuals, from iconic logos to unforgettable brand identities that get noticed.</p>
+                            </div>
+                            <div class="read-more-wrapper self-end">
+                                <a href="Skill-Graphic Designing.html" class="self-end text-sm font-semibold text-white hover:text-slate-800 transition-colors">Read More →</a>
+                            </div>
+                        </div>
+                        <!-- === UPDATED: "See All Skills" Card === -->
+                        <a href="Skill-View All Skills.html" class="skill-card p-4 rounded-2xl bg-white border-2 border-dashed border-slate-300 flex flex-col text-center items-center justify-center text-primary hover:bg-slate-50 transition-colors view-all-skills-card">
+                            <h3 class="font-semibold text-base md:text-lg">View All Skills</h3>
+                            <span class="text-2xl mt-2">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Contact Form -->
+        <section id="contact" class="py-24 bg-white">
+            <div class="max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold mb-10 text-slate-900">Say Hi</h2>
+                <!-- Updated Form with Labels for Accessibility -->
+                <form action="https://api.web3forms.com/submit" method="POST" class="bg-white rounded-2xl border shadow-sm p-6 grid gap-4" style="border-color: #E5E7EB;">
+                    <!-- IMPORTANT: Replace with your key from web3forms.com -->
+                    <input type="hidden" name="access_key" value="3f22e2cc-3cb9-4f2d-a7ae-b97fb0cab488">
+                    
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="name-input" class="sr-only">Your name</label>
+                            <input id="name-input" name="name" required placeholder="Your name *" class="w-full px-3 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500 outline-none transition" style="border-color: var(--ui);"/>
+                        </div>
+                        <div>
+                            <label for="company-input" class="sr-only">Company (optional)</label>
+                            <input id="company-input" name="company" placeholder="Company (optional)" class="w-full px-3 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500 outline-none transition" style="border-color: var(--ui);"/>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="email-input" class="sr-only">Email</label>
+                            <input id="email-input" name="email" type="email" required placeholder="Email *" class="w-full px-3 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500 outline-none transition" style="border-color: var(--ui);"/>
+                        </div>
+                        <div>
+                            <label for="phone-input" class="sr-only">Phone</label>
+                            <input id="phone-input" name="phone" type="tel" required placeholder="Phone *" class="w-full px-3 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500 outline-none transition" style="border-color: var(--ui);"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message-input" class="sr-only">Message</label>
+                        <textarea id="message-input" name="message" required rows="4" placeholder="Message *" class="w-full px-3 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500 outline-none transition" style="border-color: var(--ui);"></textarea>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button type="submit" class="px-5 py-2.5 rounded-full text-white shadow-md hover:shadow-lg transition-shadow" style="background: linear-gradient(90deg, var(--primary), var(--secondary));">
+                            Send message
+                        </button>
+                        <span id="form-msg" class="text-sm"></span>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="py-10 border-t border-slate-200" style="background: var(--bg-alt);">
+        <div class="max-w-6xl mx-auto px-4 text-sm text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>© <span id="year"></span> Spirit Pixels. Built with love & craft.</div>
+            <div class="flex items-center gap-6 text-slate-500">
+                <!-- Blog Icon -->
+                <a href="Blog-Page New.html" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors">
+                    <svg fill="currentColor" class="h-6 w-6" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve">
+                        <g>
+                            <path d="M301.4,286.7h-91.1c-8.6,0-15.5,6.9-15.5,15.4c0,8.4,6.9,15.4,15.5,15.4h91.1c8.5,0,15.4-7,15.4-15.4
+                                 C316.8,293.6,309.9,286.7,301.4,286.7z"/>
+                            <path d="M210.3,225h44.8c8.6,0,15.5-7,15.5-15.5s-6.9-15.4-15.5-15.4h-44.8c-8.6,0-15.5,6.9-15.5,15.4S201.8,225,210.3,225z"/>
+                            <path d="M256,0C114.6,0,0,114.6,0,256s114.6,256,256,256s256-114.6,256-256S397.4,0,256,0z M383,303.3
+                                 c-0.3,44.4-36.4,80.7-80.8,80.7h-92.9c-44.5,0-80.8-36.4-80.8-80.7v-94.4c0-44.5,36.4-80.9,80.8-80.9h56.6
+                                 c20.9,2.5,51.2,20.4,62.4,44.1c3.1,6.7,4.7,7.7,7.3,27.5c1.4,10.2,2,17.7,6.6,21.9c6.5,5.8,30.2,1.9,34.9,5.6l3.6,2.8l2.1,4.4
+                                 l0.8,3.6L383,303.3z"/>
+                        </g>
+                    </svg>
+                </a>
+                <!-- Mail Icon -->
+                <a href="mailto:himanshu@spiritpixels.in" class="hover:text-slate-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </a>
+                <!-- LinkedIn Icon -->
+                <a href="https://www.linkedin.com/company/spirit-pixels-in/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                </a>
+                <!-- Instagram Icon -->
+                <a href="https://www.instagram.com/spirit_pixels.in/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a6 6 0 016-6h6a6 6 0 016 6v6a6 6 0 01-6 6H9a6 6 0 01-6-6V9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 7.5h.01" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & Lenis Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <!-- === ADDED: GSAP MotionPathPlugin === -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <!-- === ADDED: AOS Library JS === -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <!-- Main Application Script -->
+    <script>
+        // --- Non-animation dependent setup ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const form = document.querySelector('#contact form');
+            const formMsg = document.getElementById('form-msg');
+            const yearEl = document.getElementById('year');
+
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', () => {
+                    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                    mobileMenu.classList.toggle('hidden');
+                    menuToggle.setAttribute('aria-expanded', !isExpanded);
+                    if (!isExpanded) {
+                        menuToggle.setAttribute('aria-label', 'Close navigation menu');
+                    } else {
+                        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+                    }
+                });
+            }
+
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(form);
+                    const object = Object.fromEntries(formData);
+                    const json = JSON.stringify(object);
+                    const submitButton = form.querySelector('button[type="submit"]');
+                    
+                    formMsg.textContent = "Sending...";
+                    formMsg.style.color = 'var(--secondary)';
+                    submitButton.disabled = true;
+
+                    fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: json
+                    })
+                    .then(async (response) => {
+                        let jsonResponse = await response.json();
+                        if (response.status == 200) {
+                            formMsg.textContent = jsonResponse.message || "Form sent successfully!";
+                            formMsg.style.color = 'rgb(22 163 74)';
+                            form.reset();
+                        } else {
+                            console.log(response);
+                            formMsg.textContent = jsonResponse.message || "Something went wrong.";
+                            formMsg.style.color = 'rgb(220 38 38)';
+                        }
+                    })
+                    .catch(error => {
+                        console.log(error);
+                        formMsg.textContent = "Something went wrong. Please try again.";
+                        formMsg.style.color = 'rgb(220 38 38)';
+                    })
+                    .finally(() => {
+                        submitButton.disabled = false;
+                    });
+                });
+            }
+
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+        });
+
+        // --- Preloader and Main Animations Setup ---
+        window.onload = () => {
+            const preloader = document.getElementById('preloader');
+            gsap.to(preloader, {
+                opacity: 0,
+                duration: 0.8,
+                delay: 0.5,
+                onComplete: () => {
+                    preloader.style.display = 'none';
+                    document.body.classList.remove('is-loading');
+                    initPageAnimations();
+                }
+            });
+        };
+
+        function initPageAnimations() {
+            // === INITIALIZE AOS ===
+            AOS.init();
+
+            // Register GSAP Plugins
+            gsap.registerPlugin(ScrollTrigger, Draggable, MotionPathPlugin);
+
+            // Setup Lenis for smooth scrolling
+            const lenis = new Lenis({
+                duration: 1.2,
+                smoothWheel: true,
+            });
+            lenis.on('scroll', ScrollTrigger.update);
+            function raf(time) {
+                lenis.raf(time);
+                // === ADDED: Refresh AOS on each frame ===
+                AOS.refresh();
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // === UPDATED: Consolidated Navigation Link Handler ===
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    const menuToggle = document.getElementById('menu-toggle');
+                    
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+                    }
+                    
+                    lenis.scrollTo(this.getAttribute('href'));
+                });
+            });
+            
+            // === ADDED: Function to match card heights ===
+            function matchCardHeights(selector) {
+                const cards = document.querySelectorAll(selector);
+                if (cards.length === 0) return;
+                let maxHeight = 0;
+                cards.forEach(card => {
+                    card.style.height = 'auto'; // Reset height to get natural height
+                    if (card.offsetHeight > maxHeight) {
+                        maxHeight = card.offsetHeight;
+                    }
+                });
+                cards.forEach(card => {
+                    card.style.height = `${maxHeight}px`;
+                });
+            }
+
+            matchCardHeights('.speciality-card .text-container');
+            matchCardHeights('.skill-card');
+            window.addEventListener('resize', () => {
+                matchCardHeights('.speciality-card .text-container');
+                matchCardHeights('.skill-card');
+            });
+
+            // GSAP Animations Context
+            let ctx = gsap.context(() => {
+                
+                gsap.fromTo(
+                    "[data-reveal]",
+                    { y: 24, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "power3.out", delay: 0.2 }
+                );
+
+                // === Section References ===
+                const heroSection = document.getElementById("top");
+                const clientsSection = document.getElementById("clients");
+                const specialitiesSection = document.querySelector(".specialities-pin");
+                const wipeContainer = document.querySelector(".wipe-container");
+
+                // Set initial states for smooth transitions
+                gsap.set(specialitiesSection, { opacity: 0 });
+                gsap.set(wipeContainer, { opacity: 0 });
+
+
+                // === 1. Hero Fade Out ===
+                let heroTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: heroSection,
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: 0.5
+                    }
+                });
+                heroTl.to(heroSection, { opacity: 0 });
+                
+                // === NEW: Clients Fade Out & Specialities Fade In ===
+                let clientsExitTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: clientsSection,
+                        start: "top 20%",
+                        end: "bottom top",
+                        scrub: 0.5
+                    }
+                });
+                clientsExitTl.to(specialitiesSection, { opacity: 1 });
+
+
+                // === 2. Specialities Horizontal Scroll Animation ===
+                const specialitiesTrack = document.querySelector(".specialities-track");
+                if (specialitiesTrack) {
+                    const getScrollAmount = () => -(specialitiesTrack.scrollWidth - specialitiesTrack.parentElement.offsetWidth);
+                    gsap.to(specialitiesTrack, {
+                        x: getScrollAmount,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: ".specialities-pin",
+                            start: "top top",
+                            end: () => `+=${-getScrollAmount()}`,
+                            pin: true,
+                            scrub: 0.5,
+                            invalidateOnRefresh: true
+                        }
+                    });
+                }
+
+                // === 3. Specialities Fade Out & Wipes Fade In ===
+                let specialitiesFadeOutTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: specialitiesSection,
+                        start: "bottom 80%",
+                        end: "bottom top",
+                        scrub: 0.5,
+                    }
+                });
+                specialitiesFadeOutTl.to(specialitiesSection, { opacity: 0 })
+                                     .to(wipeContainer, { opacity: 1 }, "<");
+
+
+                // === 4. Section Wipes Pinning Animation (Responsive) ===
+                if (wipeContainer) {
+                    const wipeTrack = wipeContainer.querySelector(".wipe-track");
+                    const wipePanels = gsap.utils.toArray(".wipe-panel");
+                    
+                    let mm = gsap.matchMedia();
+
+                    // --- Desktop Animation (Horizontal Scroll) ---
+                    mm.add("(min-width: 768px)", () => {
+                        gsap.to(wipeTrack, {
+                            x: () => -(wipeTrack.scrollWidth - wipeTrack.parentElement.offsetWidth) + "px",
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: wipeContainer,
+                                pin: true,
+                                scrub: 0.5,
+                                start: "top top",
+                                snap: 1 / (wipePanels.length - 1),
+                                end: () => "+=" + (wipeTrack.scrollWidth - wipeTrack.parentElement.offsetWidth),
+                                invalidateOnRefresh: true
+                            }
+                        });
+                    });
+
+                    // --- Mobile Animation (Vertical Scroll) ---
+                    mm.add("(max-width: 767px)", () => {
+                        gsap.to(wipeTrack, {
+                            y: () => -(wipeTrack.scrollHeight - wipeTrack.parentElement.offsetHeight) + "px",
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: wipeContainer,
+                                pin: true,
+                                scrub: 0.5,
+                                start: "top top",
+                                snap: 1 / (wipePanels.length - 1),
+                                end: () => "+=" + (wipeTrack.scrollHeight - wipeTrack.parentElement.offsetHeight),
+                                invalidateOnRefresh: true
+                            }
+                        });
+                    });
+                }
+                
+                // === Other section animations ===
+                gsap.utils.toArray(".project-card").forEach(card => {
+                    gsap.fromTo(card, { y: 50, opacity: 0 }, {
+                        y: 0, opacity: 1, duration: 0.7, ease: "power2.out",
+                        scrollTrigger: { trigger: card, start: "top 85%", toggleActions: "play none none none" }
+                    });
+                });
+
+                const skillsContainer = document.querySelector(".skills-container");
+                const skillsGrid = document.querySelector(".skills-grid");
+                if (skillsContainer && skillsGrid) {
+                    let tl = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: skillsContainer,
+                            pin: true,
+                            scrub: 0.5,
+                            start: "top top",
+                            end: () => "+=" + (skillsGrid.offsetHeight),
+                            invalidateOnRefresh: true
+                        }
+                    });
+                    tl.to(".skills-heading", { scale: 0.8, opacity: 0.3, ease: "power1.in" }, 0);
+                    tl.fromTo(skillsGrid, { y: window.innerHeight }, { y: () => -skillsGrid.offsetHeight, ease: "none" }, 0);
+                }
+
+                // UPDATED: Select all logo containers and apply duplication logic to each
+                const logosContainers = document.querySelectorAll('.client-logos');
+                if (logosContainers.length) {
+                    logosContainers.forEach(container => {
+                        const logos = container.innerHTML;
+                        container.innerHTML += logos;
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
