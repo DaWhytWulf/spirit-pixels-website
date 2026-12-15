@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Insights — Spirit Pixels Blog</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --bg-alt: #F5F7FA;
+            --ink: #0B0B0B;
+            --primary: #002040;
+            --secondary: #104060;
+            --ui: #203050;
+        }
+        body { background-color: var(--bg-alt); font-family: 'Inter', sans-serif; }
+        .blog-card { background-color: var(--bg); }
+        .read-more-btn { background-color: var(--primary); color: white; transition: all 0.3s ease; }
+        .read-more-btn:hover { background-color: white; color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- SVG Definitions -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="logo-spirit-pixels" viewBox="0 0 1080 1080">
+            <defs><style>.st0{fill:#fff}.st1,.st2,.st3{fill:#11466f}.st4{fill:#0b304b;stroke-width:3px}.st4,.st2,.st3{stroke-miterlimit:10}.st4,.st3{stroke:#2f2c51}.st2{stroke:#3c446d}</style></defs>
+            <path class="st4" d="M648.1,453.45c-62.44,6.05-185.3,49-163.9,127.64,15.06,55.33,81.78,4.26,113.81,7.15,41.51,3.74,33.42,59.22,67.58,66.38,37.54,7.87,55.48-35.47,83.59-31.13,7.14,1.1,51.15,31.63,67.1,38.37,31.68,13.4,71.54,23.3,106.12,25.42,38.76,2.37,155.85-22.76,153.25,40.46-1.85,44.99-78.61,25.05-106.89,42.71-31.61,19.75-19.46,46.14-33.87,70.06-26.88,44.63-108.36,24.76-151.21,15.42-25.65-5.59-107.12-35.39-126.63-20.55-16.37,12.45,5.03,31.02,6.1,44.61,1.79,22.69-13.58,33.92-35.54,36.8-90.84,11.91-178.52-57.43-226.98-124.51-9.17-12.69-42.1-74.65-45.93-77.13-18.8-12.18-45.93,34.07-62.73,41.93-52.66,24.63-64.48-43.01-102.52-48.5-31.07-4.49-59.82,7.89-75.98-29.61-37.36-86.68,85.75-170.9,166.32-172.2,7.31,27.6,19.17,61.66,40.6,81.27-19.58-87.64-48.37-196.8-2.98-280.65,68.19-126,306.59-202.86,397.19-60.68.16,16.95-66.57,14.67-81.65,18.17-55.06,12.78-12.5,70.37-1.68,106.09,8.07,26.63,12.91,54.53,18.8,81.67ZM417.49,328.33c-10.26,2.52-18.26,23.13-16.94,32.82,2.27,16.66,31.14,14.06,28.66,24.79-1.15,4.95-19.63,12.83-17.29,27.47,1.55,9.66,21.86,29.43,32.64,26.74,33.25-8.31,16.57-114.65-27.08-111.82ZM339.73,398.51c3.83,11.68-11.16,15.62-13.55,23.5-5.95,19.62,24.15,47.24,36.76,25.5,11.34-19.55,1.54-61.96-12.37-79.09-29.58-36.45-57.2,25.41-10.84,30.1ZM428.35,458.84c-8.75.98-21.3,9.3-31.06,11.97-12.68,3.47-51.2-.94-33.92,22.45,21.37,28.95,88.9,8.35,74.95-31.66-2.78-4-5.82-3.23-9.97-2.77Z"/>
+            <path class="st0" d="M416.94,329.01c43.04-2.83,59.5,103.51,26.7,111.82-10.63,2.69-30.67-17.08-32.19-26.74-2.31-14.64,15.92-22.53,17.05-27.47,2.45-10.73-26.02-8.12-28.26-24.79-1.3-9.69,6.58-30.3,16.7-32.82Z"/><path class="st0" d="M340.26,399.19c-45.73-4.69-18.49-66.54,10.69-30.1,13.71,17.13,23.38,59.54,12.2,79.09-12.44,21.75-42.12-5.88-36.25-25.5,2.36-7.88,17.14-11.82,13.37-23.5Z"/><path class="st0" d="M427.65,459.52c4.09-.46,7.1-1.23,9.84,2.77,13.76,40.01-52.84,60.6-73.92,31.66-17.04-23.4,20.95-18.98,33.45-22.45,9.62-2.67,22-11,30.63-11.97Z"/><path class="st2" d="M122.8,528.59s-4.17-32.39-16.43-44.41c-12.26-12.02-44.41-16.43-44.41-16.43,0,0,28.86-.2,44.41-16.43,15.55-16.24,16.43-44.41,16.43-44.41,0,0,2.09,32.05,15.23,45.17,13.15,13.12,45.61,15.67,45.61,15.67,0,0-31.73,4.83-44.41,16.43-12.68,11.6-16.43,44.41-16.43,44.41Z"/><path class="st0" d="M219.31,660.25s-3.48-27.03-13.71-37.06c-10.23-10.03-37.06-13.71-37.06-13.71,0,0,24.08-.16,37.06-13.71,12.98-13.55,13.71-37.06,13.71-37.06,0,0,1.74,26.74,12.71,37.69,10.97,10.95,38.06,13.08,38.06,13.08,0,0-26.48,4.03-37.06,13.71-10.58,9.68-13.71,37.06-13.71,37.06Z"/><path class="st1" d="M42.95,612.34s-2.65-20.57-10.44-28.2c-7.79-7.63-28.2-10.44-28.2-10.44,0,0,18.33-.12,28.2-10.44,9.88-10.31,10.44-28.2,10.44-28.2,0,0,1.32,20.35,9.67,28.69,8.35,8.33,28.97,9.95,28.97,9.95,0,0-20.15,3.07-28.2,10.44-8.05,7.37-10.44,28.2-10.44,28.2Z"/>
+    </symbol>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 w-full backdrop-blur bg-white/80 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="./Process.html" class="flex items-center text-xl font-bold tracking-wider" style="color: var(--primary); font-family: 'Fredoka One', cursive;">
+                <svg class="h-8 w-8 mr-2"><use xlink:href="#logo-spirit-pixels"></use></svg>
+                <span>SPIRIT PIXELS</span>
+            </a>
+            <div class="hidden sm:flex items-center gap-7 text-sm" style="color: var(--ui);">
+                 <a href="./Process.html#our-process" class="hover:opacity-80 transition-opacity">Our Process</a>
+                <a href="./Process.html#projects" class="hover:opacity-80 transition-opacity">Projects</a>
+                <a href="./Process.html#clients" class="hover:opacity-80 transition-opacity">Clients</a>
+                <a href="./Process.html#skills" class="hover:opacity-80 transition-opacity">Skills</a>
+                <a href="./Process.html#contact" class="hover:opacity-80 transition-opacity">Contact</a>
+            </div>
+             <div class="sm:hidden">
+                <button id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" class="text-slate-800 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden sm:hidden bg-white/95 backdrop-blur-lg border-t border-slate-200">
+            <a href="./Process.html#our-process" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Our Process</a>
+            <a href="./Process.html#projects" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Projects</a>
+             <a href="./Process.html#clients" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Clients</a>
+            <a href="./Process.html#skills" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Skills</a>
+            <a href="./Process.html#contact" class="block text-center py-4 text-sm hover:bg-slate-100 transition-colors" style="color: var(--ui);">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="py-16 md:py-20 text-center bg-white">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight" style="font-family: 'Fredoka One', cursive; color: var(--primary);">Our Insights</h1>
+                <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">A collection of ideas, strategies, and deep dives into the world of creative marketing and brand storytelling.</p>
+            </div>
+        </header>
+
+        <section class="py-16">
+            <div id="blog-posts-container" class="max-w-5xl mx-auto px-4">
+                <!-- Blog posts will be loaded here by JavaScript -->
+                <div id="loader" class="text-center">
+                    <p class="text-slate-500">Loading posts...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-10 border-t border-slate-200" style="background-color: var(--bg-alt);">
+         <div class="max-w-6xl mx-auto px-4 text-sm text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>© <span id="year"></span> Spirit Pixels. Built with love & craft.</div>
+            <div class="flex items-center gap-6 text-slate-500">
+                <a href="./blog.html" class="hover:text-slate-800 transition-colors">
+                    <svg fill="currentColor" class="h-6 w-6" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g><path d="M301.4,286.7h-91.1c-8.6,0-15.5,6.9-15.5,15.4c0,8.4,6.9,15.4,15.5,15.4h91.1c8.5,0,15.4-7,15.4-15.4 C316.8,293.6,309.9,286.7,301.4,286.7z"/><path d="M210.3,225h44.8c8.6,0,15.5-7,15.5-15.5s-6.9-15.4-15.5-15.4h-44.8c-8.6,0-15.5,6.9-15.5,15.4S201.8,225,210.3,225z"/><path d="M256,0C114.6,0,0,114.6,0,256s114.6,256,256,256s256-114.6,256-256S397.4,0,256,0z M383,303.3 c-0.3,44.4-36.4,80.7-80.8,80.7h-92.9c-44.5,0-80.8-36.4-80.8-80.7v-94.4c0-44.5,36.4-80.9,80.8-80.9h56.6 c20.9,2.5,51.2,20.4,62.4,44.1c3.1,6.7,4.7,7.7,7.3,27.5c1.4,10.2,2,17.7,6.6,21.9c6.5,5.8,30.2,1.9,34.9,5.6l3.6,2.8l2.1,4.4 l0.8,3.6L383,303.3z"/></g></svg>
+                </a>
+                <a href="mailto:himanshu@spiritpixels.in" class="hover:text-slate-800 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg></a>
+                <a href="https://www.linkedin.com/company/spirit-pixels-in/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg></a>
+                <a href="https://www.instagram.com/spirit_pixels.in/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a6 6 0 016-6h6a6 6 0 016 6v6a6 6 0 01-6 6H9a6 6 0 01-6-6V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 7.5h.01" /></svg></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAeFEFeLJv5XXyoSe-73qG8pgB5K_PpFtY",
+            authDomain: "spiritpixelsnew.firebaseapp.com",
+            projectId: "spiritpixelsnew",
+            storageBucket: "spiritpixelsnew.appspot.com",
+            messagingSenderId: "679941363691",
+            appId: "1:679941363691:web:f683bd19ca636b6f5b6bae",
+            measurementId: "G-VQC10TKF7B"
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            const postsContainer = document.getElementById('blog-posts-container');
+            
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            const db = firebase.firestore();
+            
+            async function fetchPosts() {
+                try {
+                    const snapshot = await db.collection("posts").orderBy("createdAt", "desc").get();
+                    
+                    if (snapshot.empty) {
+                        postsContainer.innerHTML = '<p class="text-center text-slate-500">No blog posts found.</p>';
+                        return;
+                    }
+
+                    let postsHTML = '<div class="grid grid-cols-1 gap-12">';
+                    snapshot.forEach(doc => {
+                        const post = doc.data();
+                        const postDate = post.createdAt ? post.createdAt.toDate().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'N/A';
+                        
+                        postsHTML += `
+                            <article class="blog-card group grid md:grid-cols-2 gap-8 items-start p-6 rounded-3xl shadow-sm" style="background-color: white;">
+                                <div class="relative overflow-hidden rounded-2xl md:col-span-1">
+                                    <a href="post.html?slug=${post.slug}" class="block">
+                                        <img src="${post.imageUrl}" alt="${post.title}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 aspect-[3/2]">
+                                    </a>
+                                </div>
+                                <div class="md:col-span-1 flex flex-col h-full">
+                                    <h3 class="text-xl font-bold mb-3 text-slate-800 leading-tight">
+                                        <a href="post.html?slug=${post.slug}" class="hover:text-slate-600 transition-colors">${post.title}</a>
+                                    </h3>
+                                    <div class="flex items-center flex-wrap gap-x-4 gap-y-2 text-sm text-slate-500 mb-4">
+                                        <span>${postDate}</span>
+                                        <span>${post.author}</span>
+                                        <span>${post.category}</span>
+                                    </div>
+                                    <div class="flex-grow"></div>
+                                    <div class="mt-auto self-end">
+                                        <a href="post.html?slug=${post.slug}" class="read-more-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+                                            Read More <span>&rarr;</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    });
+                    postsHTML += '</div>';
+                    
+                    postsContainer.innerHTML = postsHTML;
+
+                } catch (error) {
+                    console.error("Error fetching posts: ", error);
+                    postsContainer.innerHTML = '<p class="text-center text-red-500">Could not load posts. Please try again later.</p>';
+                }
+            }
+            
+            fetchPosts();
+
+            const yearEl = document.getElementById('year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+        });
+    </script>
+</body>
+</html>
+
