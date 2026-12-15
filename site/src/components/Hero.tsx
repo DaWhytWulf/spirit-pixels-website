@@ -24,7 +24,7 @@ type LayerName = 'sky' | 'earth' | 'moonscape' | 'frame' | 'astronaut' | 'ground
 const ORDER: LayerName[] = ['sky', 'earth', 'moonscape', 'frame', 'astronaut', 'ground'];
 
 /** All layers share one crop, so they stay registered at every viewport. */
-const FIT = 'absolute inset-0 size-full object-cover object-[58%_50%] md:object-center';
+const FIT = 'absolute inset-0 size-full object-cover object-center';
 
 type Mote = {x: number; y: number; r: number; s: number; a: number};
 
@@ -151,7 +151,7 @@ export function Hero() {
       </picture>
       {/* The ground carries a black apron below it, so when it climbs it
           fills the screen and hands straight over to the page below. */}
-      {name === 'ground' && <div className="absolute inset-x-0 top-full h-[110vh] bg-gradient-to-b from-black from-[8vh] to-ink to-[70vh]" />}
+      {name === 'ground' && <div className="absolute inset-x-0 top-full h-[110vh] bg-ink" />}
     </div>
   );
 
